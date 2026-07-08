@@ -1,0 +1,43 @@
+# ---- Python / backend ----
+backend/venv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+backend/storage/
+backend/storage_smoke_test/
+storage/
+storage_smoke_test/
+
+# ---- Env files (never commit real secrets) ----
+.env
+.env.local
+*.env.local
+!*.env.example
+
+# ---- Node / frontend ----
+frontend/node_modules/
+node_modules/
+frontend/.next/
+.next/
+.next.bak*/
+out/
+npm-debug.log*
+tsconfig.tsbuildinfo
+frontend/tsconfig.tsbuildinfo
+
+# ---- Scratch / stray test artifacts ----
+test_write.txt
+testfile.txt
+
+# ---- OS / editor ----
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,25 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+pyjwt
+passlib[bcrypt]
+bcrypt<4.1
+python-multipart
+apscheduler
+pydantic-settings
+httpx
+slowapi
+dnspython
+
+# Optional providers (app runs fine without these; mock fallbacks are used)
+# moviepy          # VideoAssembler (real video rendering, needs ffmpeg)
+# gTTS             # TTSProvider (real text-to-speech, needs network)
+# boto3            # Tigris/S3 storage backend
+# anthropic        # LLMProvider (Claude)
+# openai           # LLMProvider (OpenAI fallback)
+# stripe           # StripeBilling (real billing; MockBilling used otherwise)
+# sentry-sdk       # Error tracking, active only when SENTRY_DSN is set
+# google-api-python-client   # YouTubePublisher (real YouTube uploads)
+# google-auth-oauthlib       # YouTube OAuth flow
+# google-auth-httplib2       # YouTube OAuth transport

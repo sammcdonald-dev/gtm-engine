@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Overridden at runtime by lib/branding-context.tsx (BrandingProvider)
+       from Organization/Workspace branding (app) or GET /public/branding
+       (portal). Default to the platform accent so unthemed surfaces (login,
+       marketing) look correct with zero JS. */
+    --brand-accent: #5b6cf9;
+    --brand-accent-rgb: 91, 108, 249;
+    --brand-app-name: "Momentum";
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-base-950 text-slate-200 antialiased;
+  }
+  ::selection {
+    @apply bg-accent-500/30 text-white;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent-500 text-white hover:bg-accent-400 shadow-glow;
+  }
+  .btn-secondary {
+    @apply btn bg-base-800 text-slate-200 border border-base-600 hover:bg-base-700;
+  }
+  .btn-danger {
+    @apply btn bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20;
+  }
+  .btn-ghost {
+    @apply btn text-slate-300 hover:bg-base-800;
+  }
+  .card {
+    @apply rounded-xl border border-base-700 bg-base-900/60 backdrop-blur-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-base-600 bg-base-850 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-accent-500 focus:ring-1 focus:ring-accent-500;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-300;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  /* Branded variants — read CSS custom properties set by BrandingProvider so
+     the portal (and any future themed surface) picks up the tenant's accent
+     color without per-component prop drilling. Structurally identical to
+     .btn-primary / .card, just swapping the fixed accent-500 for the brand
+     variable. */
+  .btn-brand {
+    @apply btn text-white shadow-glow;
+    background-color: var(--brand-accent);
+  }
+  .btn-brand:hover {
+    filter: brightness(1.08);
+  }
+  .text-brand {
+    color: var(--brand-accent);
+  }
+  .border-brand {
+    border-color: var(--brand-accent);
+  }
+  .bg-brand-soft {
+    background-color: rgba(var(--brand-accent-rgb), 0.12);
+  }
+  .ring-brand {
+    --tw-ring-color: var(--brand-accent);
+  }
+}

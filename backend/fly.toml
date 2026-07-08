@@ -1,0 +1,26 @@
+app = "gtm-engine-api"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PORT = "8000"
+  STORAGE_DIR = "/app/storage"
+  CORS_ORIGINS = "https://gtm-engine.vercel.app"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
+
+[mounts]
+  source = "gtm_data"
+  destination = "/app/storage"
